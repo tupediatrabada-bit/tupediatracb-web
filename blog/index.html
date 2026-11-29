@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog para padres | Dr. Carlos Bada, pediatra</title>
+<meta name="description" content="Artículos del Dr. Carlos Bada, pediatra, para madres y padres: fiebre, recién nacido, alimentación, sueño y más, ordenados por edad y tema.">
+<link rel="canonical" href="https://tupediatracb.com/blog/">
+<meta property="og:title" content="Blog para padres · Dr. Carlos Bada, pediatra">
+<meta property="og:description" content="Respuestas claras a las dudas de casa, escritas por un pediatra.">
+<meta property="og:image" content="https://tupediatracb.com/blog/img/fiebre-en-bebes-portada.jpg">
+<meta property="og:locale" content="es_PE">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Blog para padres", "url": "https://tupediatracb.com/blog/", "inLanguage": "es-PE", "author": {"@type": "Physician", "name": "Dr. Carlos Bada", "medicalSpecialty": "Pediatric", "url": "https://tupediatracb.com/#sobre-mi", "identifier": [{"@type": "PropertyValue", "propertyID": "CMP", "value": "332766"}, {"@type": "PropertyValue", "propertyID": "RNE", "value": "15094"}]}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../sitio.css">
+<style>
+.lib{max-width:1240px;margin:0 auto;padding:36px max(5vw,16px) 56px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.filters button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.flabel{font-size:14px;font-weight:700;color:var(--soft);margin:14px 0 6px}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:26px}
+.post{display:flex;flex-direction:column;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
+.post:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(11,39,117,.12)}
+.post img{width:100%;height:auto;aspect-ratio:40/21;object-fit:cover;display:block}
+.post .b{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.post .m{font-size:13px;font-weight:700;color:var(--soft)}
+.post h2{font-size:24px;margin:0}
+.post p{margin:0;font-size:16px;color:var(--soft);line-height:1.55}
+[hidden]{display:none!important}
+.empty{margin-top:24px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+@media (prefers-reduced-motion: reduce){.post,.post:hover{transition:none;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="../index.html"><span class="logo">CB</span><span>Dr. Carlos Bada · Pediatra</span></a>
+<nav class="top" aria-label="Principal"><a href="../index.html#sobre-mi">Sobre mí</a><a href="../index.html#citas">Consulta</a><a href="../academia.html">Academia</a><a href="index.html" aria-current="page">Blog</a><a href="../index.html#herramientas">Herramientas</a></nav>
+</div></header>
+
+<section class="hero">
+<div class="wrap" style="grid-template-columns:minmax(0,1fr)">
+<div>
+<div class="crumbs"><a href="../index.html">Inicio</a> › Blog</div>
+<h1>Respuestas para las dudas de casa</h1>
+<p style="margin:14px 0 0;font-size:20px;color:#CFDAF5;max-width:640px">Lo que más me preguntan en consulta, explicado con calma. Elige la edad de tu peque o el tema que te preocupa.</p>
+</div>
+</div>
+</section>
+
+<main class="lib">
+<p class="flabel" id="l-edad">Edad</p>
+<div class="filters" role="group" aria-labelledby="l-edad" data-kind="edad">
+<button type="button" data-v="" aria-pressed="true">Todas</button>
+<button type="button" data-v="rn" aria-pressed="false">Recién nacido</button>
+<button type="button" data-v="0-12" aria-pressed="false">0 a 12 meses</button>
+<button type="button" data-v="1-5" aria-pressed="false">1 a 5 años</button>
+</div>
+<p class="flabel" id="l-tema">Tema</p>
+<div class="filters" role="group" aria-labelledby="l-tema" data-kind="tema">
+<button type="button" data-v="" aria-pressed="true">Todos</button>
+<button type="button" data-v="Enfermedades comunes" aria-pressed="false">Enfermedades comunes</button>
+<button type="button" data-v="Cuidados del bebé" aria-pressed="false">Cuidados del bebé</button>
+<button type="button" data-v="Alimentación" aria-pressed="false">Alimentación</button>
+<button type="button" data-v="Sueño" aria-pressed="false">Sueño</button>
+<button type="button" data-v="Seguridad" aria-pressed="false">Seguridad</button>
+</div>
+
+<div class="posts" id="posts">
+<a class="post" href="el-primer-bano-de-tu-bebe.html" data-edad="rn 0-12" data-tema="Cuidados del bebé">
+<img src="img/el-primer-bano-de-tu-bebe-portada.jpg" width="1200" height="630" alt="El primer baño: guía paso a paso para tu recién nacido">
+<div class="b"><span class="m">Recién nacido · 0 a 1 mes · 6 min</span><h2>El primer baño de tu bebé: guía paso a paso</h2><p>Cuándo darle el primer baño, a qué temperatura debe estar el agua y cómo cuidar el cordón.</p></div>
+</a>
+<a class="post" href="fiebre-en-bebes.html" data-edad="rn 0-12" data-tema="Enfermedades comunes">
+<img src="img/fiebre-en-bebes-portada.jpg" width="1200" height="630" alt="Fiebre en bebés: qué hacer y cuándo preocuparse">
+<div class="b"><span class="m">Enfermedades comunes · 0 a 12 meses · 4 min</span><h2>Fiebre en bebés: ¿qué hacer y cuándo preocuparse?</h2><p>Qué hacer en casa, cuándo ir a emergencia y por qué importa más cómo se ve que el termómetro.</p></div>
+</a>
+</div>
+<div class="empty" id="empty" hidden>
+<p style="margin:0 0 6px;font-family:'Baloo 2';font-weight:800;font-size:24px;color:var(--ink)">Todavía no hay artículos sobre esto.</p>
+<p style="margin:0">Estoy escribiendo nuevos cada semana. Mientras tanto, <a href="https://wa.me/51962204804?text=%C2%A1Hola%20Dr.%20Bada!%20Me%20gustar%C3%ADa%20leer%20un%20art%C3%ADculo%20sobre%3A%20">cuéntame qué tema te gustaría leer</a>.</p>
+</div>
+
+<div class="book" style="margin-top:36px">
+<div><strong>Un consejo cada semana en tu correo</strong><p>Únete a «Crecer contigo» y recibe mis artículos y guías gratuitas.</p></div>
+<a href="../index.html#cb-boletin">Quiero recibirlos</a>
+</div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Dr. Carlos Bada · @tupediatra.cb · <a href="mailto:hola@tupediatracb.com">hola@tupediatracb.com</a></span><span><a href="../index.html">Inicio</a> · <a href="index.html">Blog</a> · <a href="../academia.html">Academia</a> · <a href="../privacidad.html">Privacidad</a></span></div></footer>
+
+<script>
+{
+const state = { edad: '', tema: '' };
+document.querySelectorAll('.filters').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state[g.dataset.kind] = b.dataset.v;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  let n = 0;
+  document.querySelectorAll('.post').forEach(p => {
+    const ok = (!state.edad || p.dataset.edad.split(' ').includes(state.edad)) && (!state.tema || p.dataset.tema === state.tema);
+    p.hidden = !ok; if (ok) n++;
+  });
+  document.getElementById('empty').hidden = n > 0;
+}));
+}
+</script>
+</body>
+</html>

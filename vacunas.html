@@ -1,218 +1,94 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calendario de vacunas</title>
-<meta name="description" content="Calendario de vacunas del Dr. Carlos Bada, pediatra: esquema MINSA 2026 y AAP 2026, con fechas según la edad de tu peque.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calendario de vacunas en Perú: qué vacuna le toca a mi peque | Dr. Carlos Bada, pediatra</title>
+<meta name="description" content="Pon la fecha de nacimiento de tu peque y mira qué vacunas le tocan según el esquema del MINSA, con sus fechas. Por el Dr. Carlos Bada, pediatra.">
+<link rel="canonical" href="https://tupediatracb.com/vacunas">
+<meta property="og:title" content="Calendario de vacunas en Perú: qué vacuna le toca a mi peque">
+<meta property="og:description" content="Pon la fecha de nacimiento de tu peque y mira qué vacunas le tocan según el esquema del MINSA, con sus fechas. Por el Dr. Carlos Bada, pediatra.">
+<meta property="og:image" content="https://tupediatracb.com/img/dr-bada-consultorio-hero.jpg">
+<meta property="og:url" content="https://tupediatracb.com/vacunas">
+<meta property="og:locale" content="es_PE">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calendario de vacunas en Perú: qué vacuna le toca a mi peque", "description": "Pon la fecha de nacimiento de tu peque y mira qué vacunas le tocan según el esquema del MINSA, con sus fechas. Por el Dr. Carlos Bada, pediatra.", "url": "https://tupediatracb.com/vacunas", "inLanguage": "es-PE", "author": {"@type": "Physician", "name": "Dr. Carlos Bada", "medicalSpecialty": "Pediatric", "url": "https://tupediatracb.com/#sobre-mi", "identifier": [{"@type": "PropertyValue", "propertyID": "CMP", "value": "332766"}, {"@type": "PropertyValue", "propertyID": "RNE", "value": "15094"}]}, "publisher": {"@type": "Organization", "name": "Tu Pediatra CB", "url": "https://tupediatracb.com"}, "applicationCategory": "HealthApplication", "operatingSystem": "Web", "isAccessibleForFree": true}</script>
 <style>
-/* VOICE: claro y práctico, como el carné de vacunas explicado en consulta.
-   IDEA: el carné de vacunación que se llena solo con la fecha de nacimiento.
-   PICTURE: una línea de tiempo con cada vacuna y su fecha, marcada al recibirla.
-   COLOUR and TYPE: azul marino, celeste, amarillo y rosado de la marca; Baloo 2 + Inter.
-   LAYOUT: fecha y esquema arriba, línea de tiempo, comparación MINSA/AAP, fuentes. */
-:root{color-scheme:light dark;
---bg:light-dark(#F5FAFF,#0A1640);--card:light-dark(#FFFFFF,#13235C);--ink:light-dark(#0B2775,#EAF0FF);--soft:light-dark(#3A4C78,#B9C8EE);
---line:light-dark(#D6E8F7,#2A4596);--navy:#0B2775;--sky:#8ED0F0;--yel:#FFC531;--pink:#F79AC0;
---band:light-dark(#EEF7FE,#162C6C);--okbg:light-dark(#E2F5EA,#0F3A24);--ok:light-dark(#1C7A44,#7FDCA6);
---nowbg:light-dark(#FFF4D1,#4A3A0A);--now:light-dark(#8A5A00,#FFD66E);--latebg:light-dark(#FDE7E3,#4A1A16);--late:light-dark(#B22A16,#FF9B8A)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:16px}
-.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:700}
-.logo{width:42px;height:42px;border-radius:13px;background:var(--yel);color:var(--navy);display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:19px;transform:rotate(-6deg)}
-.back{font-weight:600;text-decoration:none;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px}
-.intro h1{font-size:clamp(36px,5.6vw,60px)}
-.intro p{max-width:700px;color:var(--soft);font-size:18px;margin:12px 0 0}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,28px);margin-top:24px}
-.row{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end}
-.f{display:flex;flex-direction:column;gap:6px;flex:1 1 220px}
-.f>span{font-weight:700;font-size:15px}
-input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;width:100%}
-input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-.seg{display:flex;gap:8px;flex-wrap:wrap}
-.seg button{flex:1 1 auto;font:inherit;font-weight:700;min-height:48px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.pill{font:inherit;font-weight:700;font-size:15px;padding:10px 16px;min-height:46px;border-radius:999px;border:2px solid transparent;cursor:pointer}.pill b{margin-left:4px}.pill[aria-pressed=true]{border-color:var(--navy);box-shadow:0 4px 12px rgba(11,39,117,.15)}.pill.all{background:var(--card);color:var(--ink);border-color:var(--line)}.pill.all[aria-pressed=true]{border-color:var(--navy)}
-.hint{flex-basis:100%;margin:4px 0 0;color:var(--soft);font-size:15px}
-.s.cond{background:var(--card);color:var(--soft)}
-.pill.ok{background:var(--okbg);color:var(--ok)}.pill.now{background:var(--nowbg);color:var(--now)}.pill.late{background:var(--latebg);color:var(--late)}.pill.next{background:var(--band);color:var(--soft)}
-.priv{display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:600;cursor:pointer}.priv input{width:22px;height:22px;min-height:0;padding:0;accent-color:var(--navy)}
-.tagp{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--pink);color:#0B2775;margin-left:6px;vertical-align:middle}
-.age{font-weight:600;color:var(--soft);margin-top:14px}.age strong{color:var(--ink)}
-.timeline{margin-top:24px;display:flex;flex-direction:column;gap:14px}
-.stop{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 22px}
-.when{display:flex;flex-direction:column;gap:2px}
-.when b{font-family:'Baloo 2';font-weight:800;font-size:24px;line-height:1.1}
-.when span{color:var(--soft);font-size:14px}
-.vx{display:flex;flex-direction:column;gap:8px}
-.v{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--band)}
-.v input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--navy);padding:0}
-.v .t{flex:1}
-.v .n{font-weight:700}
-.v .d{font-size:14px;color:var(--soft)}
-.v .s{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;align-self:center}
-.v.done{opacity:.72}.v.done .n{text-decoration:line-through}
-.s.ok{background:var(--okbg);color:var(--ok)}.s.now{background:var(--nowbg);color:var(--now)}.s.late{background:var(--latebg);color:var(--late)}.s.next{background:var(--card);color:var(--soft)}
-.note{font-size:14px;color:var(--soft);margin:6px 0 0}
-.cmp h2{font-size:clamp(28px,3.4vw,40px)}
-.cmp>p{color:var(--soft);max-width:760px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
-th,td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-size:14px;color:var(--soft)}
-td:first-child{font-weight:700;white-space:nowrap}
-td small{display:block;color:var(--soft)}
-.diff{background:var(--nowbg)}
-.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px}
-.keys div{background:var(--band);border-radius:20px;padding:18px}
-.keys h3{font-size:21px;margin-bottom:4px}.keys p{margin:0;color:var(--soft);font-size:15px}
-.cta{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;border-radius:28px;padding:24px 28px;margin:28px 0}
-.cta h3{font-size:26px}
-.cta a{background:var(--yel);color:#0B2775;font-weight:800;text-decoration:none;padding:14px 24px;border-radius:999px;min-height:50px;display:inline-flex;align-items:center}
-footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--soft);font-size:14px}
-footer p{margin:6px 0;max-width:880px}
-@media(max-width:640px){.stop{grid-template-columns:minmax(0,1fr);gap:10px}.when{flex-direction:row;align-items:baseline;gap:10px;flex-wrap:wrap}
-table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5.5em}.stack td::before{content:attr(data-l);float:inline-start;width:5em;margin-inline-start:-5.5em;font-weight:700;color:var(--soft)}.stack td:first-child{padding-inline-start:0;font-size:15px}.stack td:first-child::before{display:none}}
-</style>
-</head>
-<body>
-<header><div class="wrap">
-<a class="brand" href="index.html"><span class="logo">CB</span><span>Dr. Carlos Bada · Pediatra</span></a>
-<a class="back" href="index.html">← Volver a la web</a>
-</div></header>
-
-<main class="wrap">
-<section class="intro">
-<h1>¿Qué vacuna le toca a mi peque?</h1>
-<p>Pon su fecha de nacimiento y mira su calendario completo con fechas. Marca las que ya recibió para saber cuáles le faltan. Sirve si vives en Perú o en cualquier otro país.</p>
-</section>
-
-<section class="panel" aria-label="Datos">
-<div class="row">
-<label class="f"><span>Fecha de nacimiento</span><input type="date" id="dob"></label>
-</div>
-<div class="age" id="age"></div>
-<div class="summary" id="summary"></div>
-</section>
-
-<section class="timeline" id="timeline" aria-live="polite"></section>
-
-
-<section class="cta">
-<div><h3>¿Le falta alguna vacuna?</h3><p style="margin:4px 0 0;color:#CFDAF5">Revisamos su carné y lo ponemos al día.</p></div>
-<a href="https://wa.me/51962204804?text=%C2%A1Hola%20Dr.%20Bada!%20Quiero%20revisar%20el%20carn%C3%A9%20de%20vacunas%20de%20mi%20peque." target="_blank" rel="noopener">Escribir por WhatsApp</a>
-</section>
-</main>
-
-<footer><div class="wrap">
-<p><strong>Fuentes.</strong> Calendario armado por el Dr. Carlos Bada a partir de: Recommended Child and Adolescent Immunization Schedule, United States, 2026 (American Academy of Pediatrics); Norma Técnica de Salud N.° 246-MINSA/DGIESP-2026 (R.M. N.° 561-2026-MINSA); fichas técnicas de DIGEMID de Nimenrix y MenQuadfi; y la Guía de cuidado de la salud del niño y adolescente sano de la Sociedad Peruana de Pediatría.</p>
-<p>Las fechas son orientativas y cada país tiene su esquema oficial; algunas vacunas son gratuitas y otras privadas según dónde vivas. Si una vacuna se atrasó, no se reinicia el esquema, se completa. Herramienta educativa; no reemplaza la indicación de tu pediatra. Lo que marcas se guarda solo en este navegador. Revisión médica: Dr. Carlos Bada, pediatra.</p>
-<p>© 2026 Dr. Carlos Bada · @tupediatra.cb</p>
-</div></footer>
-
-<script>
-{
-const SCH=[
- {m:0,e:2,label:'Recién nacido',v:[
+*{box-sizing:border-box}body{margin:0;background:#f3f8fd;color:#142b55;font:16px/1.55 system-ui,sans-serif}main,header{max-width:780px;margin:auto;padding:24px}header{display:flex;align-items:center;gap:12px;font-weight:750}header b{background:#ffc531;color:#0b2775;border-radius:13px;padding:10px}h1{font-size:clamp(32px,6vw,52px);line-height:1.06;letter-spacing:-1.8px;margin:12px 0}h2{font-size:23px;line-height:1.2;margin:0 0 8px}p{margin:8px 0;color:#52647e}.card{background:white;border:1px solid #dce7f3;border-radius:24px;padding:24px;margin:18px 0;box-shadow:0 6px 24px #142b5507}label{display:block;font-weight:700;margin:16px 0 6px}input,select,button{font:inherit;width:100%;min-height:52px;border-radius:12px;padding:12px;border:1px solid #b8cce1;background:white;color:#142b55}button{background:#0b2775;color:white;font-weight:750;border:0;margin-top:18px;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffc531;outline-offset:3px}.eyebrow{font-size:12px;letter-spacing:1.5px;font-weight:800;color:#42648b}.age{background:#0b2775;color:white;border-radius:22px;padding:24px;margin-top:24px}.age p{color:#d5e5ff}.age strong{font-size:36px;line-height:1.2}.stage{border-top:1px solid #e1eaf4;padding:16px 0}.stage:first-of-type{border:0}.date{font-size:13px;color:#52647e}.stage h3{margin:0;font-size:19px}.v{padding:10px 0;border-bottom:1px solid #edf2f8}.v:last-child{border:0}.v small{display:block;color:#52647e}.tag{display:inline-block;font-size:12px;font-weight:700;color:#315f94;background:#eaf4ff;padding:4px 9px;border-radius:8px;margin:8px 0}.extra{background:#eef6ff;padding:12px 15px;border-radius:14px;margin-top:12px}.current{border-top:5px solid #ffc531}.future{border-top:5px solid #8ed0f0}.past{border-top:5px solid #94a7b8}summary{cursor:pointer;font-weight:700;padding:12px 0;color:#0b2775}footer{font-size:13px;color:#52647e;padding:12px 0 30px}a{color:#0b2775} .notice{background:#fff5d8;padding:12px 16px;border-radius:12px;font-size:14px} [hidden]{display:none!important}@media(max-width:480px){main,header{padding:16px}.card{padding:18px}h2{font-size:21px}}
+.international{border-top:5px solid #7964ae}.international>details>summary{font-size:20px;color:#59448d}.international .tag{background:#f0ebfa;color:#59448d}.international small{color:#52647e}</style></head><body><header><b>CB</b><span>Dr. Carlos Bada · Tu Pediatra</span><a href="index.html" style="margin-left:auto;font-weight:600;font-size:15px;padding:10px 16px;border:1.5px solid #dce7f3;border-radius:999px;text-decoration:none">← Volver a la web</a></header><main><div class="eyebrow">ASISTENTE DE VACUNACIÓN</div><h1>Las vacunas de mi peque</h1><p>Descubre qué vacunas debería haber recibido y cuándo le corresponden las siguientes.</p><form class="card" id="form"><label for="country">País donde vive tu peque</label><select id="country"><option value="pe">🇵🇪 Perú</option></select><label for="dob">Fecha de nacimiento</label><input type="date" id="dob" required><button>Ver sus vacunas</button><p style="font-size:13px">No necesitas registrarte. No guardamos la fecha de nacimiento.</p></form><section id="result" hidden aria-live="polite"><div class="age"><p>Tu peque tiene</p><strong id="age"></strong><p>🇵🇪 Perú · Calendario orientativo</p></div><section class="card current"><h2>Vacunas que le tocan por edad</h2><p>Revisa esta etapa con su carné.</p><div id="current"></div></section><section class="card future"><h2>Sus próximas vacunas</h2><p>Fechas orientativas si sigue el esquema habitual.</p><div id="future"></div></section><section class="card past"><h2>Vacunas que debería haber recibido</h2><p>No significa que estén pendientes. Comprueba su carné.</p><div id="past"></div></section><section class="card international"><details id="aapDetails"><summary>🇺🇸 Recomendaciones internacionales · AAP 2026</summary><p>Referencia del calendario de Estados Unidos. No sustituye el esquema de Perú ni indica dosis adicionales automáticamente.</p><div id="aapResult"></div><p><a href="https://publications.aap.org/redbook/pages/immunization-schedules" target="_blank" rel="noopener">Consultar calendario oficial AAP y actualizaciones ↗</a></p><small>Influenza anual desde los 6 meses; COVID-19 y protección frente al VRS según recomendaciones vigentes, temporada y antecedentes. Los intervalos dependen de las dosis reales.</small></details></section><section class="card"><h2>¿Se atrasó alguna vacuna?</h2><p>En general, no es necesario reiniciar el esquema. Algunas vacunas tienen límites de edad. Consulta con su carné para saber cómo continuar.</p><p><strong>Esta herramienta es exclusivamente informativa.</strong> Si tienes dudas sobre el esquema de tu peque, revisa su carné con un profesional de salud en tu próxima consulta o en un vacunatorio.</p></section></section><footer><p class="notice">Calendario orientativo de vacunación. Las indicaciones pueden variar según los antecedentes y las dosis recibidas.</p><details><summary>Fuentes y alcance</summary><p>El archivo original identifica la NTS N.º 246-MINSA/DGIESP-2026 y la R.M. N.º 561-2026-MINSA como fuentes. No se han verificado independientemente las normas MINSA. El resumen AAP se basa en el archivo original y enlaza al calendario oficial 2026; falta cotejar todas las dosis y novedades antes de publicar. Meningococo ACWY se incorpora como consulta complementaria por indicación del pediatra, no como dosis universal.</p><p>No calcula esquemas de rescate ni intervalos desde dosis reales. Las vacunas anuales, por temporada, por riesgo y según producto requieren revisión individual. No reemplaza el carné oficial.</p></details><p>Revisión médica: Dr. Carlos Bada, médico pediatra · CMP 332766 · RNE 15094. Lee también: <a href="blog/fiebre-en-bebes.html">fiebre después de las vacunas</a> · <a href="curvas-crecimiento.html">curvas de crecimiento</a>.</p>© 2026 · @tupediatra.cb</footer></main><script>
+const MINSA=[
+ {m:0,label:'Recién nacido',v:[
   ['bcg','BCG','Tuberculosis grave. Dosis única.'],
-  ['hb1','Hepatitis B, 1.ª dosis','En las primeras horas de vida.'],
-  ['vrs','Anticuerpo contra el VRS (nirsevimab)','No es una vacuna. Si la mamá no se vacunó contra el VRS en el embarazo, según la temporada. Si no lo recibió, se puede poner antes de los 6 meses.',1]]},
- {m:2,e:4,label:'2 meses',v:[
-  ['hx1','Hexavalente, 1.ª dosis','Difteria, tos ferina, tétanos, polio, Hib y hepatitis B en una sola vacuna.'],
-  ['pcv1','Neumococo, 1.ª dosis','Neumonía, meningitis y otitis.'],
-  ['rv1','Rotavirus, 1.ª dosis','Diarrea grave. Va por boca.'],
-  ['mb1','Meningococo B, 1.ª dosis','Meningitis por meningococo B.',1]]},
- {m:4,e:6,label:'4 meses',v:[
-  ['hx2','Hexavalente, 2.ª dosis',''],
-  ['pcv2','Neumococo, 2.ª dosis',''],
-  ['rv2','Rotavirus, 2.ª dosis','Con Rotarix es la última dosis.'],
-  ['mb2','Meningococo B, 2.ª dosis','',1]]},
- {m:6,e:7,label:'6 meses',v:[
-  ['hx3','Hexavalente, 3.ª dosis','Completa también la hepatitis B.'],
-  ['pcv3','Neumococo, 3.ª dosis','Algunos esquemas solo dan 2 dosis antes del año.',1],
-  ['rv3','Rotavirus, 3.ª dosis','Solo si usan RotaTeq.',1],
-  ['flu1','Influenza, 1.ª dosis','La primera vez van 2 dosis.'],
-  ['cov','COVID-19','Según disponibilidad e indicación de tu pediatra.',1]]},
- {m:7,e:12,label:'7 meses',v:[
-  ['flu2','Influenza, 2.ª dosis','Un mes después de la primera. Luego, una dosis cada año.']]},
- {m:12,e:15,label:'12 meses',v:[
+  ['hvb0','Hepatitis B','Dosis única, en las primeras horas de vida.'],
+  ['nirs','Nirsevimab (anticuerpo contra el VRS)','No es una vacuna. Para recién nacidos de madres no vacunadas contra el VRS en el embarazo, nacidos entre abril y septiembre. Si no lo recibió, se puede poner hasta los 6 meses.',1]]},
+ {m:2,label:'2 meses',v:[
+  ['hexa1','Hexavalente, 1.ª dosis','Difteria, tos ferina, tétanos, hepatitis B, Hib y polio. Donde aún hay stock se usa pentavalente + polio inyectable (IPV).'],
+  ['rota1','Rotavirus, 1.ª dosis','Diarrea grave. Va por boca.'],
+  ['neu1','Neumococo, 1.ª dosis','Neumonía, meningitis y otitis.']]},
+ {m:4,label:'4 meses',v:[
+  ['hexa2','Hexavalente, 2.ª dosis','O pentavalente + IPV.'],
+  ['rota2','Rotavirus, 2.ª dosis','Última dosis.'],
+  ['neu2','Neumococo, 2.ª dosis','']]},
+ {m:6,label:'6 meses',v:[
+  ['hexa3','Hexavalente, 3.ª dosis','O pentavalente + IPV.'],
+  ['flu1','Influenza pediátrica, 1.ª dosis','']]},
+ {m:7,label:'7 meses',v:[
+  ['flu2','Influenza pediátrica, 2.ª dosis','Un mes después de la primera.']]},
+ {m:12,label:'12 meses',v:[
   ['spr1','SPR, 1.ª dosis','Sarampión, paperas y rubéola.'],
+  ['neu3','Neumococo, 3.ª dosis','Refuerzo.'],
   ['var1','Varicela, 1.ª dosis',''],
-  ['pcv4','Neumococo, refuerzo',''],
-  ['ha1','Hepatitis A, 1.ª dosis',''],
-  ['acwy1','Meningococo ACWY','Dosis única desde el año (Nimenrix o MenQuadfi). Si se empezó antes, refuerzo ahora.'],
-  ['mb3','Meningococo B, refuerzo','Entre los 12 y 15 meses.',1],
-  ['flu12','Influenza','Dosis anual.']]},
- {m:15,e:18,label:'15 meses',v:[
-  ['ama','Fiebre amarilla','Dosis única, protege de por vida. En Perú es parte del esquema; en otros países, para zonas de riesgo o viajes.']]},
- {m:18,e:24,label:'18 meses',v:[
-  ['ha2','Hepatitis A, 2.ª dosis','6 meses después de la primera.'],
-  ['ref1','1.er refuerzo hexavalente','O DTaP + polio + Hib.'],
+  ['flu12','Influenza pediátrica','Dosis anual.']]},
+ {m:15,label:'15 meses',v:[
+  ['ama','Fiebre amarilla (AMA)','Dosis única, protege de por vida.'],
+  ['hva','Hepatitis A, 1.ª dosis','El MINSA da una sola dosis. Se recomienda una 2.ª dosis 6 meses después.']]},
+ {m:18,label:'18 meses',v:[
+  ['ref1','1.er refuerzo DPT + polio','DPT + polio inyectable (IPV).'],
   ['spr2','SPR, 2.ª dosis','']]},
- {m:24,e:48,label:'2 a 3 años',v:[
-  ['flu24','Influenza','Una dosis cada año.']]},
- {m:48,e:84,label:'4 a 6 años',v:[
-  ['ref2','2.º refuerzo DTaP + polio','Difteria, tos ferina, tétanos y polio.'],
-  ['var2','Varicela, 2.ª dosis',''],
-  ['flu48','Influenza','Una dosis cada año.']]},
- {m:108,e:114,label:'9 años',v:[
-  ['vph1','VPH, 1.ª dosis','Virus del papiloma humano, en niñas y niños de 9 a 14 años.']]},
- {m:114,e:132,label:'9 años y medio',v:[
-  ['vph2','VPH, 2.ª dosis','De 6 a 12 meses después de la primera. Algunos esquemas usan dosis única.',1]]},
- {m:132,e:156,label:'11 a 12 años',v:[
-  ['tdap','Tdap','Refuerzo de tétanos, difteria y tos ferina.'],
-  ['acwy2','Meningococo ACWY, refuerzo','']]},
- {m:192,e:216,label:'16 años',v:[
-  ['acwy3','Meningococo ACWY, refuerzo',''],
-  ['mbad','Meningococo B','Si no se vacunó de bebé. Decide con tu pediatra.',1]]}
+ {m:21,label:'21 meses',v:[]},
+ {m:24,label:'2 años',v:[
+  ['flu24','Influenza pediátrica','Dosis anual.'],
+  ['var2','Varicela, 2.ª dosis','Se está incorporando de forma progresiva.']]},
+ {m:36,label:'3 años',v:[
+  ['flu36','Influenza','Dosis anual.']]},
+ {m:48,label:'4 años',v:[
+  ['flu48','Influenza','Dosis anual.'],
+  ['ref2','2.º refuerzo DPT + polio','Difteria, tos ferina, tétanos y polio inyectable (IPV). Ya no es por vía oral.']]},
+ {m:108,label:'9 a 18 años',v:[
+  ['vph','VPH (papiloma humano)','Dosis única, para niñas y niños de 9 a 18 años.']]},
+ {m:144,label:'12 a 17 años',v:[
+  ['flu12a','Influenza','Una dosis cada año.']]}
 ];
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let done={};
-try{const s=JSON.parse(localStorage.getItem('cb-vacunas2')||'null');if(s){done=s.done||{};if(s.dob)$('dob').value=s.dob;}}catch(e){}
-$('dob').max=new Date().toISOString().slice(0,10);
-function save(){try{localStorage.setItem('cb-vacunas2',JSON.stringify({done,dob:$('dob').value}));}catch(e){}}
-function addMonths(d,m){const r=new Date(d.getTime());const day=r.getDate();r.setMonth(r.getMonth()+m);if(r.getDate()!==day)r.setDate(0);return r;}
-const fmt=d=>d.toLocaleDateString('es-PE',{day:'numeric',month:'short',year:'numeric'});
-function ageMonths(dob){const n=new Date();let m=(n.getFullYear()-dob.getFullYear())*12+(n.getMonth()-dob.getMonth());if(n.getDate()<dob.getDate())m--;return m;}
-function ageText(m){if(m<1)return 'menos de 1 mes';const y=Math.floor(m/12),mo=m%12;return (y?y+(y>1?' años':' año'):'')+(y&&mo?' y ':'')+(mo?mo+(mo>1?' meses':' mes'):'');}
-let tab=null;
-const TABS=[['now','Le corresponde ahora'],['late','Revisar si las tiene'],['next','Próximas'],['all','Ver todo']];
-const HINT={now:'Estas son las vacunas que le tocan a su edad. Si ya las recibió, márcalas.',late:'Le tocaban antes. Revisa su carné y marca las que ya tiene; si falta alguna, se puede poner al día sin reiniciar el esquema.',next:'Las que vienen según su edad.',ok:'Las que marcaste como recibidas.',all:'Todo el calendario.'};
-function statusOf(g,cond,isDone,am){
- if(isDone)return ['ok','Recibida'];
- if(am==null)return ['next','Próxima'];
- const st=am<g.m?'next':am<g.e?'now':'late';
- if(cond&&st!=='next')return [st,'Según indicación'];
- return [st,{next:'Próxima',now:'Le toca ahora',late:'Revisar'}[st]];
+
+const AAP=[
+ {m:0,label:'Al nacer',v:[
+  ['rsv','Anticuerpo contra el VRS','Nirsevimab o clesrovimab en la primera temporada de VRS, si la madre no se vacunó en el embarazo.',1],
+  ['hb1','Hepatitis B, 1.ª dosis','']]},
+ {m:1,label:'1 a 2 meses',v:[['hb2','Hepatitis B, 2.ª dosis','']]},
+ {m:2,label:'2 meses',v:[
+  ['dt1','DTaP, 1.ª dosis','Difteria, tétanos y tos ferina.'],['hib1','Hib, 1.ª dosis',''],['ipv1','Polio (IPV), 1.ª dosis',''],['pcv1','Neumococo, 1.ª dosis',''],['rv1','Rotavirus, 1.ª dosis','']]},
+ {m:4,label:'4 meses',v:[
+  ['dt2','DTaP, 2.ª dosis',''],['hib2','Hib, 2.ª dosis',''],['ipv2','Polio (IPV), 2.ª dosis',''],['pcv2','Neumococo, 2.ª dosis',''],['rv2','Rotavirus, 2.ª dosis','']]},
+ {m:6,label:'6 meses',v:[
+  ['dt3','DTaP, 3.ª dosis',''],['hib3','Hib, 3.ª dosis','Según la marca de vacuna.',1],['pcv3','Neumococo, 3.ª dosis',''],['rv3','Rotavirus, 3.ª dosis','Solo si usan RotaTeq (3 dosis).',1],['hb3','Hepatitis B, 3.ª dosis','Entre los 6 y 18 meses.'],['ipv3','Polio (IPV), 3.ª dosis','Entre los 6 y 18 meses.'],['fluA','Influenza','La primera vez, 2 dosis separadas por 4 semanas. Luego cada año.'],['cov','COVID-19','Consultar recomendaciones vigentes por edad y riesgo.',1]]},
+ {m:12,label:'12 a 15 meses',v:[
+  ['mmr1','SPR (MMR), 1.ª dosis',''],['vz1','Varicela, 1.ª dosis',''],['hib4','Hib, refuerzo',''],['pcv4','Neumococo, 4.ª dosis',''],['ha1','Hepatitis A, 1.ª dosis','Entre los 12 y 23 meses.']]},
+ {m:15,label:'15 a 18 meses',v:[['dt4','DTaP, 4.ª dosis','']]},
+ {m:18,label:'Desde los 18 meses',v:[['ha2','Hepatitis A, 2.ª dosis','Al menos 6 meses después de la primera; depende de su fecha real.']]},
+ {m:48,label:'4 a 6 años',v:[
+  ['dt5','DTaP, 5.ª dosis',''],['ipv4','Polio (IPV), 4.ª dosis',''],['mmr2','SPR (MMR), 2.ª dosis',''],['vz2','Varicela, 2.ª dosis','']]},
+ {m:108,label:'9 a 12 años',v:[['hpv','VPH, 2 dosis','Separadas por 6 a 12 meses.']]},
+ {m:132,label:'11 a 12 años',v:[['tdap','Tdap','Refuerzo de tétanos, difteria y tos ferina.'],['men1','Meningococo ACWY, 1.ª dosis','']]},
+ {m:192,label:'16 años',v:[['men2','Meningococo ACWY, refuerzo',''],['menb','Meningococo B','Decisión compartida con tu pediatra, de 16 a 18 años.',1]]}
+];
+
+const $=id=>document.getElementById(id);const today=new Date();today.setHours(0,0,0,0);const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;$('dob').max=iso(today);
+function add(d,m){let r=new Date(d.getFullYear(),d.getMonth()+m,1);r.setDate(Math.min(d.getDate(),new Date(r.getFullYear(),r.getMonth()+1,0).getDate()));return r}const fmt=d=>d.toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'});
+const extra={12:[['Meningococo ACWY','Protege contra cuatro grupos de meningococo. Consulta si corresponde; la edad de inicio y las dosis dependen del producto y antecedentes.']],
+ 18:[['Pentavalente','Alternativa al refuerzo DPT + polio. Si no recibió la vacuna de hepatitis B al nacer, se puede usar hexavalente.']],
+ 21:[['Hepatitis A, 2.ª dosis','6 meses después de la primera dosis. Completa la protección.']]};
+const ENDS={0:1,2:3,4:5,6:6,7:11,12:14,15:17,18:20,21:23,24:35,36:47,48:59,108:227,144:215};
+function stage(g,d){let range=g.m===108||g.m===144;return `<div class="stage"><h3>${g.label}</h3><div class="date">${range?'Desde el ':''}${fmt(add(d,g.m))}</div>${g.v.length?'<div class="tag">Esquema nacional · MINSA</div>':''}${g.v.map(([id,n,desc,cond])=>`<div class="v"><strong>${n}</strong>${cond?'<small>Según indicación individual</small>':''}${desc?`<small>${desc}</small>`:''}</div>`).join('')}${extra[g.m]?`<div class="extra"><div class="tag">Protección complementaria en Perú</div>${extra[g.m].map(([n,t])=>`<div class="v"><strong>${n}</strong><small>${t}</small></div>`).join('')}</div>`:''}</div>`}
+
+function renderAAP(d,m){
+const ends={0:0,1:2,2:3,4:5,6:6,12:15,15:18,18:23,48:83,108:155,132:155,192:203};
+function item(g){return `<div class="stage"><h3>${g.label}</h3><div class="date">Desde el ${fmt(add(d,g.m))} · fecha orientativa</div><div class="tag">Referencia AAP · EE. UU.</div>${g.v.map(([id,n,desc,cond])=>`<div class="v"><strong>${n}</strong>${desc?`<small>${desc}</small>`:''}${cond?'<small>Revisar indicación y producto con el pediatra.</small>':''}</div>`).join('')}</div>`}
+const now=AAP.filter(g=>m>=g.m&&m<=(ends[g.m]??g.m));const next=AAP.filter(g=>g.m>m);const before=AAP.filter(g=>g.m<m&&!now.includes(g));
+$('aapResult').innerHTML='<h3>Recomendaciones para su edad</h3>'+(now.length?now.map(item).join(''):'<p>No hay una etapa fija en este mes. Revisa las vacunas anteriores y las recomendaciones anuales.</p>')+'<h3>Próximas etapas</h3>'+(next.length?next.slice(0,1).map(item).join('')+(next.length>1?'<details><summary>Ver todas las próximas etapas</summary>'+next.slice(1).map(item).join('')+'</details>':''):'<p>Consulta el calendario oficial para refuerzos y recomendaciones individuales.</p>')+(before.length?'<details><summary>Ver etapas anteriores</summary>'+before.map(item).join('')+'</details>':'');$('aapDetails').open=false;
 }
-function render(){
- const dv=$('dob').value,dob=dv?new Date(dv+'T00:00:00'):null,am=dob?ageMonths(dob):null;
- $('age').innerHTML=dob?`Edad hoy: <strong>${esc(ageText(am))}</strong>`:'Pon la fecha de nacimiento para ver las vacunas que le corresponden.';
- const c={now:0,late:0,next:0,ok:0,all:0};
- const groups=SCH.map(g=>({g,items:g.v.map(([id,n,d,cond])=>{const isDone=!!done[id];const [st,tx]=statusOf(g,cond,isDone,am);c[st]++;c.all++;return {id,n,d,cond,isDone,st,tx};})}));
- if(!dob)tab='all';else if(!tab||tab==='all'&&false)tab=c.now?'now':'late';
- $('summary').innerHTML=dob?TABS.map(([k,l])=>`<button type="button" class="pill ${k}" data-tab="${k}" aria-pressed="${tab===k}">${esc(l)}${k!=='all'?` <b>${c[k]}</b>`:''}</button>`).join('')+`<p class="hint">${esc(HINT[tab])}</p>`:'';
- const shown=groups.map(x=>({...x,items:x.items.filter(i=>tab==='all'||i.st===tab)})).filter(x=>x.items.length);
- $('timeline').innerHTML=(shown.length?shown.map(({g,items})=>{
-  const date=dob?addMonths(dob,g.m):null;
-  return `<div class="stop"><div class="when"><b>${esc(g.label)}</b><span>${date?esc(fmt(date)):''}</span></div><div class="vx">${items.map(i=>`<label class="v${i.isDone?' done':''}"><input type="checkbox" data-k="${esc(i.id)}" ${i.isDone?'checked':''}><span class="t"><span class="n">${esc(i.n)}</span>${i.d?`<span class="d"> · ${esc(i.d)}</span>`:''}</span>${dob||i.isDone?`<span class="s ${i.cond&&!i.isDone?'cond':i.st}">${esc(i.tx)}</span>`:''}</label>`).join('')}</div></div>`;
- }).join(''):`<div class="stop"><p style="margin:0">${tab==='late'?'¡Nada por revisar! Está al día.':tab==='now'?'A su edad no le toca ninguna vacuna nueva. Revisa las anteriores o mira las próximas.':'No hay vacunas en esta lista.'}</p></div>`)
- +'<p class="note">Influenza: una dosis cada año desde los 6 meses (la primera vez, 2 dosis). Embarazo: Tdap, vacuna contra el VRS e influenza. Dengue y otras vacunas según la zona donde vives o a la que viajas.</p>';
-}
-$('summary').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render();}});
-$('dob').addEventListener('input',()=>{tab=null;save();render();});
-$('timeline').addEventListener('change',e=>{const k=e.target.dataset.k;if(k){if(e.target.checked)done[k]=true;else delete done[k];save();render();}});
-render();
-}
-</script>
-</body>
-</html>
+$('form').addEventListener('submit',e=>{e.preventDefault();let d=new Date($('dob').value+'T00:00:00');if(!Number.isFinite(+d)||d>today)return;let m=(today.getFullYear()-d.getFullYear())*12+today.getMonth()-d.getMonth();if(add(d,m)>today)m--;let y=Math.floor(m/12),r=m%12;$('age').textContent=m===0?Math.round((today-d)/86400000)+' días': [y?y+(y===1?' año':' años'):'',r?r+(r===1?' mes':' meses'):''].filter(Boolean).join(' y ');
+let current=MINSA.filter(g=>m>=g.m&&m<=(ENDS[g.m]??g.m));let past=MINSA.filter(g=>(ENDS[g.m]??g.m)<m);let future=MINSA.filter(g=>g.m>m);$('current').innerHTML=current.length?current.map(g=>stage(g,d)).join(''):'<p>No hay una visita fija programada para este mes en el calendario mostrado. Revisa las etapas anteriores y consulta sobre vacunas anuales o especiales.</p>';$('future').innerHTML=future.length?future.slice(0,1).map(g=>stage(g,d)).join('')+(future.length>1?`<details><summary>Ver todas las vacunas futuras (${future.length-1} etapas)</summary>${future.slice(1).map(g=>stage(g,d)).join('')}</details>`:''):'<p>No hay más etapas fijas en este calendario infantil. Consulta sobre refuerzos y vacunación anual.</p>';$('past').innerHTML=past.length?`<details><summary>Ver vacunas anteriores (${past.length} etapas)</summary>${past.map(g=>stage(g,d)).join('')}</details>`:'<p>Aún no hay etapas anteriores.</p>';renderAAP(d,m);$('result').hidden=false;$('result').scrollIntoView({behavior:'smooth',block:'start'});});$('dob').addEventListener('input',()=>{$('result').hidden=true});</script></body></html>

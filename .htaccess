@@ -1,0 +1,12 @@
+# Direcciones limpias: /academia sirve academia.html, /blog/fiebre-en-bebes sirve su .html
+Options -MultiViews
+DirectoryIndex index.html
+RewriteEngine On
+# /pagina.html -> /pagina (una sola dirección por página para Google)
+RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+RewriteCond %1 !(^|/)index$
+RewriteRule ^ /%1 [R=301,L]
+# /pagina -> pagina.html
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
