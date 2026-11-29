@@ -2,6 +2,12 @@
 Options -MultiViews
 DirectoryIndex index.html
 RewriteEngine On
+# Siempre https y sin www (una sola dirección para Google)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://tupediatracb.com%{REQUEST_URI} [R=301,L]
 # /pagina.html -> /pagina (una sola dirección por página para Google)
 RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
 RewriteCond %1 !(^|/)index$
