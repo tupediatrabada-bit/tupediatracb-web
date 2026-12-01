@@ -14,7 +14,7 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;color:var(--ink);line-height:1.1;margi
 a{color:var(--ink)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:16px}
-.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:700;color:var(--ink);font-size:16px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:800;color:var(--ink);font-size:21px}
 .logo{width:42px;height:42px;border-radius:13px;background:var(--yel);color:var(--navy);display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:19px;transform:rotate(-6deg)}
 nav.top{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;font-size:15px}
 nav.top a{text-decoration:none}
